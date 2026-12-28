@@ -391,7 +391,7 @@ function sendMessage() {
   }
   else if (command.includes("youtube")) {
     respond("Opening YouTube.");
-    window.open("https://www.youtube.com/", "_blank");
+    window.location.href = "https://www.youtube.com/";
   }
   else if (command.includes("google")) {
     respond("Opening Google.");
@@ -439,7 +439,7 @@ function runQuick(command) {
   }
 
   if (command === "youtube") {
-    window.open("https://www.youtube.com/", "_blank");
+    window.location.href = "https://www.youtube.com/";
   }
 
   if (command === "google") {
