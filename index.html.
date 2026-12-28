@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+
+<title>JARVIS 2.0</title>
+
+<style>
+:root {
+  --blue: #36cfff;
+  --cyan: #83eaff;
+  --bg: #050b16;
+  --panel: #0b1929;
+  --muted: #7895a9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 25%, #102c43, var(--bg) 65%);
+  color: #e9faff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 20px;
+  border-bottom: 1px solid #17415a;
+}
+
+.brand {
+  color: var(--cyan);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.status {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #61e9ba;
+}
+
+main {
+  width: min(100%, 850px);
+  margin: auto;
+  padding: 24px 18px 45px;
+}
+
+.intro {
+  text-align: center;
+  padding: 20px 0 10px;
+}
+
+.intro h1 {
+  font-size: 25px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reactor-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 25px 0;
+}
+
+.reactor {
+  width: 205px;
+  height: 205px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 20px #13aaff66, inset 0 0 25px #13aaff44;
+  animation: glow 3s infinite alternate;
+}
+
+.reactor::before,
+.reactor::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--cyan);
+}
+
+.reactor::before {
+  inset: 13px;
+  border-style: dashed;
+  animation: rotate 18s linear infinite;
+}
+
+.reactor::after {
+  inset: 29px;
+  border-color: #237ba8;
+}
+
+.core {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 0%, #70e8ff 20%, #087fce 65%, #062b50 100%);
+  box-shadow: 0 0 35px #2bcfff;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 15px #13aaff55, inset 0 0 15px #13aaff33; }
+  to { box-shadow: 0 0 35px #13aaff99, inset 0 0 30px #13aaff55; }
+}
+
+.section-title {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 18px 0 10px;
+}
+
+.chat {
+  height: 230px;
+  overflow-y: auto;
+  background: #081522dd;
+  border: 1px solid #17415a;
+  border-radius: 13px;
+  padding: 15px;
+}
+
+.message {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  line-height: 1.5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.jarvis {
+  background: #102b3d;
+  border-left: 3px solid var(--blue);
+}
+
+.user {
+  background: #17283a;
+  border-left: 3px solid #9a9fff;
+}
+
+.controls {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  background: #091827;
+  border: 1px solid #24516b;
+  border-radius: 10px;
+  padding: 14px;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  background: #10354c;
+  color: var(--cyan);
+  border: 1px solid #26769b;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 46px;
+  touch-action: manipulation;
+}
+
+button:active {
+  background: #1c5979;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tools button {
+  background: #0b1b2c;
+  min-height: 54px;
+}
+
+.system {
+  border: 1px solid #17415a;
+  background: #081522dd;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.system p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.memory-display {
+  color: var(--cyan) !important;
+}
+
+footer {
+  text-align: center;
+  color: #547187;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 25px;
+}
+
+@media (min-width: 650px) {
+  main { padding: 35px; }
+  .reactor { width: 245px; height: 245px; }
+  .chat { height: 300px; }
+}
+
+@media (max-width: 380px) {
+  .brand { font-size: 19px; }
+  .controls { flex-wrap: wrap; }
+  .controls input { flex-basis: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">J.A.R.V.I.S.</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+<section class="intro">
+  <h1>PERSONAL AI SYSTEM</h1>
+  <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+</section>
+
+<div class="reactor-wrap">
+  <div class="reactor">
+    <div class="core"></div>
+  </div>
+</div>
+
+<div class="section-title">COMMUNICATION TERMINAL</div>
+
+<div class="chat" id="chat">
+  <div class="message jarvis">
+    Good day. JARVIS systems are online. How may I assist you?
+  </div>
+</div>
+
+<div class="controls">
+  <input id="messageInput" placeholder="Enter a command..." autocomplete="off">
+  <button onclick="sendMessage()">SEND</button>
+  <button onclick="listen()">🎙</button>
+</div>
+
+<div class="section-title">QUICK COMMANDS</div>
+
+<div class="tools">
+  <button onclick="runQuick('time')">◷ TIME</button>
+  <button onclick="runQuick('date')">▦ DATE</button>
+  <button onclick="runQuick('notes')">▤ NOTES</button>
+  <button onclick="runQuick('help')">⌘ COMMANDS</button>
+  <button onclick="runQuick('youtube')">▶ YOUTUBE</button>
+  <button onclick="runQuick('google')">⌕ GOOGLE</button>
+</div>
+
+<div class="system">
+  <div class="section-title">SYSTEM INFORMATION</div>
+  <p id="clock">Local time: Loading...</p>
+  <p id="device">Device: Detecting...</p>
+  <p>Core status: Operational</p>
+  <p>AI connection: Not connected</p>
+  <p>Memory: Local storage</p>
+  <p id="offlineStatus">Connection: Checking...</p>
+</div>
+
+<div class="system">
+  <div class="section-title">PERSONAL MEMORY</div>
+  <input id="memoryInput" placeholder="Enter a preference to remember">
+  <button style="width:100%; margin-top:9px" onclick="saveMemory()">SAVE MEMORY</button>
+  <p id="memoryDisplay" class="memory-display">No saved preference yet.</p>
+  <button style="width:100%; margin-top:8px" onclick="deleteMemory()">DELETE MEMORY</button>
+</div>
+
+<div class="system">
+  <div class="section-title">PERSONAL NOTES</div>
+  <input id="noteInput" placeholder="Write a note...">
+  <button style="width:100%; margin-top:9px" onclick="saveNote()">SAVE NOTE</button>
+  <div id="notesDisplay"></div>
+</div>
+
+<div class="system">
+  <div class="section-title">VOICE SETTINGS</div>
+  <button onclick="toggleVoice()" id="voiceButton" style="width:100%">
+    VOICE: ON
+  </button>
+</div>
+
+</main>
+
+<footer>JARVIS 2.0 • PERSONAL SYSTEM INTERFACE</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("messageInput");
+let voiceEnabled = true;
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function speak(text) {
+  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.rate = 0.95;
+  speech.pitch = 0.85;
+
+  speechSynthesis.speak(speech);
+}
+
+function respond(text) {
+  addMessage(text, "jarvis");
+  speak(text);
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  const command = text.toLowerCase();
+
+  if (command.includes("time")) {
+    respond("The current time is " + new Date().toLocaleTimeString());
+  }
+  else if (command.includes("date")) {
+    respond("Today's date is " + new Date().toLocaleDateString());
+  }
+  else if (command.startsWith("calculate ")) {
+    calculate(command.replace("calculate ", ""));
+  }
+  else if (
+    command.includes("hello") ||
+    command.includes("good morning") ||
+    command.includes("good evening")
+  ) {
+    respond("Hello. All systems are operational. How can I assist?");
+  }
+  else if (command.includes("youtube")) {
+    respond("Opening YouTube.");
+    window.open("https://www.youtube.com/", "_blank");
+  }
+  else if (command.includes("google")) {
+    respond("Opening Google.");
+    window.open("https://www.google.com/", "_blank");
+  }
+  else if (command.includes("help") || command.includes("commands")) {
+    respond("I can tell you the time and date, calculate basic expressions, open websites, save notes, and store preferences.");
+  }
+  else if (command.includes("how are you")) {
+    respond("All systems are operational. Thank you for asking.");
+  }
+  else {
+    respond("I don't have a programmed response for that yet. My advanced AI connection has not been configured.");
+  }
+}
+
+function calculate(expression) {
+  if (!/^[0-9+\-*/().%\s]+$/.test(expression)) {
+    respond("I can only calculate basic numerical expressions.");
+    return;
+  }
+
+  try {
+    const result = Function('"use strict"; return (' + expression + ')')();
+
+    if (!Number.isFinite(result)) throw new Error();
+
+    respond("The result is " + result);
+  } catch {
+    respond("I could not calculate that expression.");
+  }
+}
+
+function runQuick(command) {
+  if (command === "time") {
+    respond("The current time is " + new Date().toLocaleTimeString());
+  }
+
+  if (command === "date") {
+    respond("Today's date is " + new Date().toLocaleDateString());
+  }
+
+  if (command === "help") {
+    respond("Available commands include time, date, calculate, notes, YouTube and Google.");
+  }
+
+  if (command === "youtube") {
+    window.open("https://www.youtube.com/", "_blank");
+  }
+
+  if (command === "google") {
+    window.open("https://www.google.com/", "_blank");
+  }
+
+  if (command === "notes") {
+    document.getElementById("noteInput").focus();
+    respond("The notes panel is ready.");
+  }
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+
+  document.getElementById("voiceButton").textContent =
+    "VOICE: " + (voiceEnabled ? "ON" : "OFF");
+
+  if (!voiceEnabled && "speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+}
+
+function saveMemory() {
+  const value = document.getElementById("memoryInput").value.trim();
+
+  if (!value) return;
+
+  localStorage.setItem("jarvisMemory", value);
+
+  document.getElementById("memoryDisplay").textContent = value;
+  document.getElementById("memoryInput").value = "";
+
+  respond("Preference saved to local memory.");
+}
+
+function deleteMemory() {
+  localStorage.removeItem("jarvisMemory");
+
+  document.getElementById("memoryDisplay").textContent =
+    "No saved preference yet.";
+
+  respond("Saved preference deleted.");
+}
+
+function saveNote() {
+  const value = document.getElementById("noteInput").value.trim();
+
+  if (!value) return;
+
+  const notes = JSON.parse(
+    localStorage.getItem("jarvisNotes") || "[]"
+  );
+
+  notes.push(value);
+
+  localStorage.setItem("jarvisNotes", JSON.stringify(notes));
+
+  document.getElementById("noteInput").value = "";
+
+  displayNotes();
+  respond("Your note has been saved.");
+}
+
+function displayNotes() {
+  const notes = JSON.parse(
+    localStorage.getItem("jarvisNotes") || "[]"
+  );
+
+  const area = document.getElementById("notesDisplay");
+  area.replaceChildren();
+
+  notes.forEach((note, index) => {
+    const row = document.createElement("p");
+    row.textContent = (index + 1) + ". " + note;
+    area.appendChild(row);
+  });
+}
+
+function listen() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    respond("Speech recognition is not supported in this browser. Please use text input.");
+    return;
+  }
+
+  const recognition = new Recognition();
+
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+
+  recognition.onresult = event => {
+    input.value = event.results[0][0].transcript;
+    sendMessage();
+  };
+
+  recognition.onerror = () => {
+    respond("I could not access speech recognition. Please check microphone permission.");
+  };
+
+  recognition.start();
+}
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") sendMessage();
+});
+
+function updateClock() {
+  document.getElementById("clock").textContent =
+    "Local time: " + new Date().toLocaleTimeString();
+}
+
+function updateConnection() {
+  document.getElementById("offlineStatus").textContent =
+    navigator.onLine ? "Connection: Online" : "Connection: Offline";
+}
+
+document.getElementById("device").textContent =
+  "Device: " +
+  (/iPad/.test(navigator.userAgent) ? "iPad" :
+  /iPhone/.test(navigator.userAgent) ? "iPhone" : "Other device");
+
+const savedMemory = localStorage.getItem("jarvisMemory");
+
+if (savedMemory) {
+  document.getElementById("memoryDisplay").textContent = savedMemory;
+}
+
+displayNotes();
+updateClock();
+updateConnection();
+
+setInterval(updateClock, 1000);
+
+window.addEventListener("online", updateConnection);
+window.addEventListener("offline", updateConnection);
+
+// Register JARVIS offline support
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("JARVIS offline support registered."))
+      .catch(error => console.log("Offline setup:", error));
+  });
+}
+</script>
+
+</body>
+</html>
